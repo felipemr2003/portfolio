@@ -1,43 +1,421 @@
-<html lang="pt-br">
+<!DOCTYPE html>
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="./styles/style.css">
-    <title>Portfolio</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https://avatars.githubusercontent.com; connect-src 'none'; base-uri 'self'; form-action 'none'; object-src 'none';"
+  />
+  <title>Felipe Malta Rueda — Engenheiro de Software Full Stack &amp; IA Aplicada</title>
+  <meta
+    name="description"
+    content="Hub profissional de Felipe Malta Rueda: Engenheiro de Software Full Stack (.NET, React, Angular) e IA Aplicada (LLMOps) com 5+ anos em sistemas distribuídos."
+  />
+  <meta name="author" content="Felipe Malta Rueda" />
+  <meta name="theme-color" content="#090D16" />
+  <link rel="canonical" href="https://felipemr2003.github.io/portfolio/" />
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="modulepreload" href="./js/i18n.js" />
+
+  <!-- Open Graph (Consistent EN-US preview matching og-card.png) -->
+  <meta property="og:type" content="profile" />
+  <meta property="og:url" content="https://felipemr2003.github.io/portfolio/" />
+  <meta property="og:title" content="Felipe Malta Rueda — Full Stack Software Engineer &amp; Applied AI" />
+  <meta
+    property="og:description"
+    content="5+ years building distributed systems (.NET/C#, React, Angular, Kafka, AWS) and Applied AI workflows (LLMOps). Localiza&amp;Co · Grupo Autoglass · Prosystem."
+  />
+  <meta property="og:image" content="https://felipemr2003.github.io/portfolio/assets/og-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="pt_BR" />
+
+  <!-- Social Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Felipe Malta Rueda — Full Stack Software Engineer &amp; Applied AI" />
+  <meta
+    name="twitter:description"
+    content="5+ years building distributed systems (.NET/C#, React, Angular, Kafka, AWS) and Applied AI workflows (LLMOps)."
+  />
+  <meta name="twitter:image" content="https://felipemr2003.github.io/portfolio/assets/og-card.png" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+  />
+  <link rel="stylesheet" href="./styles/main.css" />
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Felipe Malta Rueda",
+      "jobTitle": "Full Stack Software Engineer & Applied AI Engineer",
+      "url": "https://felipemr2003.github.io/portfolio/",
+      "image": "https://avatars.githubusercontent.com/u/119500371?v=4",
+      "email": "mailto:felipemr2003@gmail.com",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Vila Velha",
+        "addressRegion": "ES",
+        "addressCountry": "BR"
+      },
+      "sameAs": [
+        "https://www.linkedin.com/in/felipe-malta-rueda-0714b321b",
+        "https://github.com/felipemr2003"
+      ]
+    }
+  </script>
 </head>
 <body>
-    <section class="completar__pagina">
-        <header class="cabecalho">    
-            <nav class="cabecalho__menu">
-                <a class="cabecalho__menu__link" href="index.html">Home</a>
-                <a class="cabecalho__menu__link" href="about.html">Sobre mim</a>
-            </nav>
-        </header>
-        <main class="apresentacao">
-            <section class="apresentacao__conteudo">
-                <h1 class="apresentacao__conteudo__titulo">A procura de uma oportunidadena na área de <strong class="titulo-destaque">FRONT-END</strong></h1>
-                <p class="apresentacao__conteudo__texto">Olá! Sou o Felipe Malta, 
-                    desenvolvedor com especialidade em <strong class="titulo-destaque">React, HTML </strong> e <strong class="titulo-destaque"> CSS.</strong></p>
-                <p class="apresentacao__conteudo__segundotexto">Também com conhecimento mediano em <strong class="titulo-destaque">Python</strong>, e avançado na linguagem 
-                    <strong class="titulo-destaque" >SQL.</strong></p>
-                <div class="aprensetacao__links"> 
-                    <a class="apresentacao__links__link" href="https://www.linkedin.com/in/felipe-malta-rueda-0714b321b/">
-                        <img src="./img/linkedin.png" alt="">
-                        Linkedin
-                    </a>
-                    <a class="apresentacao__links__link" href="https://github.com/felipemr2003">
-                        <img src="./img/github.png" alt="">
-                        GitHub
-                    </a>
-                </div> 
-                <p class="apresentacao__conteudo__sociais">Minhas redes sociais acima</p>      
-            </section>
-            <img class="minhaimagem" src="./img/ft2.png" alt="MinhaImagem">
-        </main>
-    </section>
-        <footer class="rodape">
-            <p>Desenvolvido por Felipe Malta</p>
-        </footer>
+  <a href="#main-content" class="skip-link" data-i18n="a11y.skipToContent">Pular para o conteúdo principal</a>
+
+  <div class="page-backdrop" aria-hidden="true"></div>
+
+  <div class="shell">
+    <!-- Top Utility Bar -->
+    <header class="topbar">
+      <span class="topbar-brand" aria-hidden="true">felipe.malta // eng</span>
+
+      <div
+        class="lang-switcher"
+        role="group"
+        aria-label="Selecionar idioma"
+        data-i18n-attr="aria-label:a11y.langSwitcher"
+      >
+        <button
+          type="button"
+          class="lang-btn is-active"
+          data-lang="pt-BR"
+          lang="pt-BR"
+          aria-label="Português"
+          aria-pressed="true"
+        >
+          <span class="lang-code" aria-hidden="true">PT</span>
+        </button>
+        <button
+          type="button"
+          class="lang-btn"
+          data-lang="en-US"
+          lang="en-US"
+          aria-label="English"
+          aria-pressed="false"
+        >
+          <span class="lang-code" aria-hidden="true">EN</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="main-content" class="main-stack">
+      <!-- 1. Hero Identity -->
+      <section class="hero" aria-labelledby="hero-name">
+        <div class="avatar-ring">
+          <div class="avatar-frame">
+            <img
+              id="profile-avatar"
+              src="https://avatars.githubusercontent.com/u/119500371?v=4"
+              alt="Felipe Malta Rueda"
+              width="104"
+              height="104"
+              decoding="async"
+              fetchpriority="high"
+            />
+          </div>
+        </div>
+
+        <h1 id="hero-name" class="hero-name">Felipe Malta Rueda</h1>
+
+        <p class="hero-role" data-i18n="hero.role">
+          Engenheiro de Software Full Stack (.NET · React · Angular) &amp; IA Aplicada (LLMOps)
+        </p>
+
+        <p class="hero-tagline" data-i18n="hero.tagline">
+          Entusiasta de tecnologia com 5+ anos construindo sistemas distribuídos em escala nacional, arquiteturas orientadas a eventos e fluxos práticos de IA em produção.
+        </p>
+
+        <div class="status-pill">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span data-i18n="hero.badge">Vila Velha, ES · Remoto / Híbrido · 5+ anos</span>
+        </div>
+
+        <ul
+          class="stack-list"
+          aria-label="Principais tecnologias"
+          data-i18n-attr="aria-label:a11y.stackList"
+        >
+          <li class="stack-pill">.NET / C#</li>
+          <li class="stack-pill">ASP.NET Core</li>
+          <li class="stack-pill">React</li>
+          <li class="stack-pill">Angular</li>
+          <li class="stack-pill">TypeScript</li>
+          <li class="stack-pill">Kafka &amp; RabbitMQ</li>
+          <li class="stack-pill">PostgreSQL / MySQL</li>
+          <li class="stack-pill">AWS</li>
+          <li class="stack-pill">Datadog</li>
+          <li class="stack-pill stack-pill--accent">LLMOps / AI QA</li>
+        </ul>
+      </section>
+
+      <!-- 2. About & Career Trajectory -->
+      <section class="surface-card" aria-labelledby="about-heading">
+        <div class="section-header">
+          <p class="kicker" data-i18n="about.kicker">// SOBRE &amp; TRAJETÓRIA</p>
+          <h2 id="about-heading" class="section-title" data-i18n="about.heading">
+            Engenharia de software orientada a escala, confiabilidade e IA aplicada
+          </h2>
+        </div>
+
+        <p class="about-bio" data-i18n="about.bio">
+          Entusiasta de tecnologia e Engenheiro de Software Full Stack focado em sistemas distribuídos de alta criticidade com .NET/C#, React e Angular. Combino arquitetura orientada a eventos, observabilidade e Engenharia de IA Aplicada (LLMOps) para reduzir latência, modernizar sistemas legados e levar LLMs para produção com governança e previsibilidade.
+        </p>
+
+        <ol class="timeline">
+          <li class="timeline-item timeline-item--current">
+            <span class="timeline-node" aria-hidden="true"></span>
+            <div class="timeline-content">
+              <div class="timeline-head">
+                <div class="timeline-title-group">
+                  <strong class="timeline-company" data-i18n="exp.localiza.company">Localiza&amp;Co</strong>
+                  <span class="timeline-sep" aria-hidden="true">·</span>
+                  <span class="timeline-role" data-i18n="exp.localiza.role">Engenheiro de Software II (Full Stack)</span>
+                </div>
+                <span class="timeline-period" data-i18n="exp.localiza.period">Jul 2026 – Atual · Remoto</span>
+              </div>
+              <p class="timeline-summary" data-i18n="exp.localiza.summary">
+                Tribo Experiência Autônoma. Sistemas distribuídos em escala nacional, modernização de legado SOAP, observabilidade e fluxos de engenharia assistidos por IA.
+              </p>
+              <div class="timeline-meta">
+                <span class="metric-chip" data-i18n="exp.localiza.metric">~35% menor latência p95</span>
+                <span class="timeline-stack" data-i18n="exp.localiza.stack">.NET / C# · React · Kotlin · Kafka · RabbitMQ · Datadog · ConfigCat</span>
+              </div>
+            </div>
+          </li>
+
+          <li class="timeline-item">
+            <span class="timeline-node" aria-hidden="true"></span>
+            <div class="timeline-content">
+              <div class="timeline-head">
+                <div class="timeline-title-group">
+                  <strong class="timeline-company" data-i18n="exp.autoglass.company">Grupo Autoglass</strong>
+                  <span class="timeline-sep" aria-hidden="true">·</span>
+                  <span class="timeline-role" data-i18n="exp.autoglass.role">Engenheiro de Software II (Full Stack)</span>
+                </div>
+                <span class="timeline-period" data-i18n="exp.autoglass.period">Jun 2024 – Jul 2026 · Híbrido</span>
+              </div>
+              <p class="timeline-summary" data-i18n="exp.autoglass.summary">
+                Sistemas críticos de seguros automotivos e operação em campo, com rastreamento em tempo real (SignalR + Google Maps API), arquitetura orientada a eventos e migração para AWS S3.
+              </p>
+              <div class="timeline-meta">
+                <span class="metric-chip" data-i18n="exp.autoglass.metric">100k+ MAU · ~40% menos tempo na triagem de bugs</span>
+                <span class="timeline-stack" data-i18n="exp.autoglass.stack">ASP.NET Core · Angular · SignalR · Kafka · MySQL · Liquibase · AWS S3</span>
+              </div>
+            </div>
+          </li>
+
+          <li class="timeline-item">
+            <span class="timeline-node" aria-hidden="true"></span>
+            <div class="timeline-content">
+              <div class="timeline-head">
+                <div class="timeline-title-group">
+                  <strong class="timeline-company" data-i18n="exp.prosystem.company">Prosystem</strong>
+                  <span class="timeline-sep" aria-hidden="true">·</span>
+                  <span class="timeline-role" data-i18n="exp.prosystem.role">Técnico de Sistemas (Estágio → Efetivo)</span>
+                </div>
+                <span class="timeline-period" data-i18n="exp.prosystem.period">Out 2021 – Jun 2024</span>
+              </div>
+              <p class="timeline-summary" data-i18n="exp.prosystem.summary">
+                Sustentação de backend e dados em produção para ERP de farmácias e varejo, garantindo integridade transacional, rotinas de backup e automação de regras fiscais e de vendas.
+              </p>
+              <div class="timeline-meta">
+                <span class="metric-chip metric-chip--neutral" data-i18n="exp.prosystem.metric">ERP em produção · Base de carreira</span>
+                <span class="timeline-stack" data-i18n="exp.prosystem.stack">Backend · MySQL · Integridade de Dados · Automação SQL</span>
+              </div>
+            </div>
+          </li>
+        </ol>
+
+        <div class="credentials-row">
+          <div class="credential-item">
+            <span class="credential-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                <path d="M6 12v5c0 1.66 2.69 3 6 3s6-1.34 6-3v-5" />
+              </svg>
+            </span>
+            <div>
+              <p class="credential-title" data-i18n="edu.degree">Bacharelado em Sistemas de Informação</p>
+              <p class="credential-sub" data-i18n="edu.institution">Universidade Vila Velha (UVV) · 2022 – 2026</p>
+            </div>
+          </div>
+
+          <div class="credential-item">
+            <span class="credential-icon credential-icon--amber" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                <path d="M12 2l2.4 4.86L20 7.7l-4 3.9.94 5.5L12 14.5l-4.94 2.6.94-5.5-4-3.9 5.6-.84L12 2z" />
+              </svg>
+            </span>
+            <div>
+              <p class="credential-title" data-i18n="cert.title">Claude with Amazon Bedrock</p>
+              <p class="credential-sub" data-i18n="cert.issuer">Certificação Anthropic · Dez 2026</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Featured Engineering Highlight -->
+      <section aria-labelledby="featured-heading">
+        <article class="featured-card">
+          <div class="featured-top">
+            <span class="featured-badge" data-i18n="featured.badge">PROJETO EM DESTAQUE · OPEN SOURCE</span>
+            <a
+              href="https://github.com/felipemr2003/evaldiff"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="featured-link"
+              aria-label="Ver EvalDiff no GitHub (abre em nova aba)"
+              data-i18n-attr="aria-label:featured.ariaLabel"
+            >
+              <span data-i18n="featured.cta">Ver no GitHub</span>
+              <svg class="arrow-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M7 17L17 7" />
+                <path d="M7 7h10v10" />
+              </svg>
+            </a>
+          </div>
+
+          <div class="featured-body">
+            <h2 id="featured-heading" class="featured-title">
+              <span>EvalDiff</span>
+              <span class="featured-subtitle" data-i18n="featured.subtitle">Engine de AI QA, Avaliação de LLMs e Regressão</span>
+            </h2>
+            <p class="featured-desc" data-i18n="featured.description">
+              Motor de qualidade e prevenção de regressão para aplicações com LLMs usando LLM-as-a-Judge, resiliência com Polly, controle de custos FinOps e release gates automatizados no GitHub Actions.
+            </p>
+          </div>
+
+          <ul
+            class="mini-stack-list"
+            aria-label="Tecnologias do EvalDiff"
+            data-i18n-attr="aria-label:featured.stackLabel"
+          >
+            <li>.NET 10</li>
+            <li>Minimal APIs</li>
+            <li>PostgreSQL 17</li>
+            <li>Microsoft.Extensions.AI</li>
+            <li>LLM-as-a-Judge</li>
+            <li>Polly</li>
+            <li>FinOps</li>
+            <li>GitHub Actions</li>
+          </ul>
+        </article>
+      </section>
+
+      <!-- 4. Primary Recruiter Actions (Contact + Professional Networks) -->
+      <section class="actions-section" aria-labelledby="contact-heading">
+        <div class="surface-card contact-card">
+          <div class="contact-header">
+            <p class="kicker" data-i18n="contact.kicker">// CONTATO DIRETO</p>
+            <h2 id="contact-heading" class="section-title" data-i18n="contact.heading">Vamos conversar?</h2>
+            <p class="contact-subtitle" data-i18n="contact.subtitle">
+              Aberto a conversas com recrutadores, tech leads e times sobre Engenharia Full Stack, Sistemas Distribuídos e IA Aplicada.
+            </p>
+          </div>
+
+          <div class="contact-email-bar">
+            <span class="contact-email-address" id="email-address">felipemr2003@gmail.com</span>
+          </div>
+
+          <div class="contact-buttons">
+            <a href="mailto:felipemr2003@gmail.com" class="btn btn-primary">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <rect x="2" y="4" width="20" height="16" rx="2" />
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+              </svg>
+              <span data-i18n="contact.sendEmail">Enviar E-mail</span>
+            </a>
+
+            <button type="button" id="copy-email-btn" class="btn btn-secondary">
+              <svg class="icon-copy" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg>
+              <svg class="icon-check" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span id="copy-email-label" data-i18n="contact.copyEmail">Copiar E-mail</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="social-grid">
+          <a
+            href="https://www.linkedin.com/in/felipe-malta-rueda-0714b321b"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="social-card"
+            aria-label="LinkedIn de Felipe Malta Rueda (abre em nova aba)"
+            data-i18n-attr="aria-label:social.linkedin.ariaLabel"
+          >
+            <div class="social-icon-tile" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" focusable="false">
+                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+              </svg>
+            </div>
+            <div class="social-copy">
+              <span class="social-title" data-i18n="social.linkedin.title">LinkedIn</span>
+              <span class="social-sub" data-i18n="social.linkedin.subtitle">Experiência, trajetória &amp; networking</span>
+              <span class="social-handle">/in/felipe-malta-rueda-0714b321b</span>
+            </div>
+            <svg class="social-arrow arrow-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M7 17L17 7" />
+              <path d="M7 7h10v10" />
+            </svg>
+          </a>
+
+          <a
+            href="https://github.com/felipemr2003"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="social-card"
+            aria-label="GitHub de Felipe Malta Rueda (abre em nova aba)"
+            data-i18n-attr="aria-label:social.github.ariaLabel"
+          >
+            <div class="social-icon-tile" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" focusable="false">
+                <path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z" />
+              </svg>
+            </div>
+            <div class="social-copy">
+              <span class="social-title" data-i18n="social.github.title">GitHub</span>
+              <span class="social-sub" data-i18n="social.github.subtitle">Código, arquitetura &amp; projetos de IA</span>
+              <span class="social-handle">@felipemr2003</span>
+            </div>
+            <svg class="social-arrow arrow-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M7 17L17 7" />
+              <path d="M7 7h10v10" />
+            </svg>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- 5. Minimal Footer -->
+    <footer class="footer">
+      <p data-i18n="footer.copyright">© 2026 Felipe Malta Rueda · Vila Velha, ES</p>
+      <p class="footer-craft" data-i18n="footer.craft">Engenharia Full Stack &amp; IA Aplicada</p>
+    </footer>
+  </div>
+
+  <!-- Feedback Toast & Screen-Reader Live Region -->
+  <div id="toast" class="toast" aria-hidden="true"></div>
+  <div id="sr-live" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module" src="./js/app.js"></script>
 </body>
 </html>

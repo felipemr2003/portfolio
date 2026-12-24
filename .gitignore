@@ -1,0 +1,11 @@
+# Local staging & Playwright artifacts
+_site/
+.playwright-mcp/
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+.vscode/*
+!.vscode/settings.json
