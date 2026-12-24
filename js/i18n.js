@@ -10,11 +10,13 @@ export const TRANSLATIONS = Object.freeze({
     'a11y.langSwitcher': 'Selecionar idioma',
     'a11y.langChanged': 'Idioma alterado para Português',
     'a11y.stackList': 'Principais tecnologias',
+    'a11y.enlargeAvatar': 'Ampliar foto de perfil de Felipe Malta Rueda',
+    'a11y.closeModal': 'Fechar janela',
 
     'hero.role': 'Engenheiro de Software Full Stack (.NET · React · Angular) & IA Aplicada (LLMOps)',
     'hero.tagline':
-      'Entusiasta de tecnologia com 5+ anos construindo sistemas distribuídos em escala nacional, arquiteturas orientadas a eventos e fluxos práticos de IA em produção.',
-    'hero.badge': 'Vila Velha, ES · Remoto / Híbrido · 5+ anos',
+      'Entusiasta de tecnologia construindo sistemas distribuídos em escala nacional, arquiteturas orientadas a eventos e fluxos práticos de IA em produção.',
+    'hero.badge': 'Vila Velha, ES · Remoto / Híbrido',
 
     'about.kicker': '// SOBRE & TRAJETÓRIA',
     'about.heading': 'Engenharia de software orientada a escala, confiabilidade e IA aplicada',
@@ -75,6 +77,21 @@ export const TRANSLATIONS = Object.freeze({
     'social.github.subtitle': 'Código, arquitetura & projetos de IA',
     'social.github.ariaLabel': 'GitHub de Felipe Malta Rueda (abre em nova aba)',
 
+    'avatarModal.meta': 'Full Stack & Applied AI · Vila Velha, ES',
+
+    'emailModal.kicker': '// ENVIAR E-MAIL',
+    'emailModal.title': 'Como prefere enviar?',
+    'emailModal.subtitle': 'Escolha seu provedor web ou copie o endereço direto.',
+    'emailModal.subject': 'Contato via Portfólio — Felipe Malta Rueda',
+    'emailModal.gmail.title': 'Abrir no Gmail',
+    'emailModal.gmail.hint': 'Abre rascunho pronto no navegador',
+    'emailModal.outlook.title': 'Abrir no Outlook / M365',
+    'emailModal.outlook.hint': 'Abre rascunho pronto no Outlook Web',
+    'emailModal.defaultApp.title': 'App de e-mail padrão',
+    'emailModal.defaultApp.hint': 'Apple Mail, Outlook Desktop, Thunderbird',
+    'emailModal.copy.title': 'Copiar endereço de e-mail',
+    'emailModal.copy.hint': 'felipemr2003@gmail.com',
+
     'footer.copyright': '© 2026 Felipe Malta Rueda · Vila Velha, ES',
     'footer.craft': 'Engenharia Full Stack & IA Aplicada'
   }),
@@ -87,11 +104,13 @@ export const TRANSLATIONS = Object.freeze({
     'a11y.langSwitcher': 'Select language',
     'a11y.langChanged': 'Language switched to English',
     'a11y.stackList': 'Core technologies',
+    'a11y.enlargeAvatar': "Enlarge Felipe Malta Rueda's profile photo",
+    'a11y.closeModal': 'Close modal',
 
     'hero.role': 'Full Stack Software Engineer (.NET · React · Angular) & Applied AI (LLMOps)',
     'hero.tagline':
-      'Technology enthusiast with 5+ years building national-scale distributed systems, event-driven architectures, and practical production AI workflows.',
-    'hero.badge': 'Vila Velha, Brazil · Remote / Hybrid · 5+ yrs',
+      'Tech enthusiast building national-scale distributed systems, event-driven architectures, and production AI workflows.',
+    'hero.badge': 'Vila Velha, Brazil · Remote / Hybrid',
 
     'about.kicker': '// ABOUT & EXPERIENCE',
     'about.heading': 'Software engineering built for scale, reliability, and applied AI',
@@ -151,6 +170,21 @@ export const TRANSLATIONS = Object.freeze({
     'social.github.title': 'GitHub',
     'social.github.subtitle': 'Code, architecture & applied AI',
     'social.github.ariaLabel': "Felipe Malta Rueda's GitHub profile (opens in a new tab)",
+
+    'avatarModal.meta': 'Full Stack & Applied AI · Vila Velha, Brazil',
+
+    'emailModal.kicker': '// SEND EMAIL',
+    'emailModal.title': 'Choose how to email',
+    'emailModal.subtitle': 'Open a pre-filled draft in your browser or copy the address.',
+    'emailModal.subject': 'Reaching out via Portfolio — Felipe Malta Rueda',
+    'emailModal.gmail.title': 'Open in Gmail',
+    'emailModal.gmail.hint': 'Opens a pre-filled draft in your browser',
+    'emailModal.outlook.title': 'Open in Outlook / M365',
+    'emailModal.outlook.hint': 'Opens a pre-filled draft in Outlook Web',
+    'emailModal.defaultApp.title': 'Default mail app',
+    'emailModal.defaultApp.hint': 'Apple Mail, Outlook Desktop, Thunderbird',
+    'emailModal.copy.title': 'Copy email address',
+    'emailModal.copy.hint': 'felipemr2003@gmail.com',
 
     'footer.copyright': '© 2026 Felipe Malta Rueda · Vila Velha, Brazil',
     'footer.craft': 'Full Stack & Applied AI Engineering'

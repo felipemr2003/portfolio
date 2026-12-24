@@ -6,6 +6,7 @@ const COPY_FEEDBACK_MS = 2200;
 
 let activeLang = DEFAULT_LANG;
 let copyResetTimer = null;
+let modalCopyResetTimer = null;
 let toastHideTimer = null;
 
 /**
@@ -120,6 +121,30 @@ function showToast(message) {
 }
 
 /**
+ * Update localized compose links in the Email modal (Gmail Web, Outlook Web, mailto).
+ * @param {Record<string, string>} dict
+ */
+function updateEmailComposeLinks(dict) {
+  const encodedTo = encodeURIComponent(EMAIL_ADDRESS);
+  const encodedSubject = encodeURIComponent(dict['emailModal.subject']);
+
+  const gmailLink = document.getElementById('email-link-gmail');
+  if (gmailLink instanceof HTMLAnchorElement) {
+    gmailLink.href = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodedTo}&su=${encodedSubject}`;
+  }
+
+  const outlookLink = document.getElementById('email-link-outlook');
+  if (outlookLink instanceof HTMLAnchorElement) {
+    outlookLink.href = `https://outlook.office.com/mail/deeplink/compose?to=${encodedTo}&subject=${encodedSubject}`;
+  }
+
+  const mailtoLink = document.getElementById('email-link-mailto');
+  if (mailtoLink instanceof HTMLAnchorElement) {
+    mailtoLink.href = `mailto:${EMAIL_ADDRESS}?subject=${encodedSubject}`;
+  }
+}
+
+/**
  * Apply translations strictly via textContent and setAttribute (safe DOM updates only).
  * @param {string} lang
  * @param {{ announce?: boolean, persist?: boolean }} [options]
@@ -162,10 +187,18 @@ function applyLanguage(lang, { announce = false, persist = false } = {}) {
     btn.setAttribute('aria-pressed', String(isSelected));
   });
 
+  updateEmailComposeLinks(dict);
+
   const copyBtn = document.getElementById('copy-email-btn');
   const copyLabel = document.getElementById('copy-email-label');
   if (copyBtn && copyLabel && copyBtn.classList.contains('is-copied')) {
     copyLabel.textContent = dict['contact.copied'];
+  }
+
+  const modalCopyBtn = document.getElementById('modal-copy-email-btn');
+  const modalCopyLabel = document.getElementById('modal-copy-email-label');
+  if (modalCopyBtn && modalCopyLabel && modalCopyBtn.classList.contains('is-copied')) {
+    modalCopyLabel.textContent = dict['contact.copied'];
   }
 
   if (persist) {
@@ -217,6 +250,49 @@ async function copyText(text) {
   return copied;
 }
 
+/**
+ * Wire a native <dialog> modal with trigger, close button, backdrop click, and focus return.
+ * @param {string} triggerId
+ * @param {string} dialogId
+ */
+function wireModal(triggerId, dialogId) {
+  const trigger = document.getElementById(triggerId);
+  const dialog = document.getElementById(dialogId);
+  if (!(trigger instanceof HTMLButtonElement) || !(dialog instanceof HTMLDialogElement)) return;
+
+  let lastFocused = null;
+
+  trigger.addEventListener('click', () => {
+    if (trigger.disabled || dialog.open) return;
+    lastFocused = document.activeElement instanceof HTMLElement ? document.activeElement : trigger;
+    document.body.classList.add('modal-open');
+    dialog.showModal();
+    const closeBtn = dialog.querySelector('[data-modal-close]');
+    if (closeBtn instanceof HTMLElement) {
+      closeBtn.focus({ preventScroll: true });
+    }
+  });
+
+  dialog.querySelectorAll('[data-modal-close]').forEach((closeBtn) => {
+    closeBtn.addEventListener('click', () => {
+      if (dialog.open) dialog.close();
+    });
+  });
+
+  dialog.addEventListener('click', (event) => {
+    if (event.target === dialog && dialog.open) {
+      dialog.close();
+    }
+  });
+
+  dialog.addEventListener('close', () => {
+    document.body.classList.remove('modal-open');
+    if (lastFocused && document.contains(lastFocused)) {
+      lastFocused.focus({ preventScroll: true });
+    }
+  });
+}
+
 function initLanguageSwitcher() {
   document.querySelectorAll('.lang-btn[data-lang]').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -230,43 +306,79 @@ function initLanguageSwitcher() {
 function initCopyEmail() {
   const copyBtn = document.getElementById('copy-email-btn');
   const copyLabel = document.getElementById('copy-email-label');
-  if (!copyBtn || !copyLabel) return;
+  if (copyBtn && copyLabel) {
+    copyBtn.addEventListener('click', async () => {
+      const success = await copyText(EMAIL_ADDRESS);
+      const dict = TRANSLATIONS[activeLang];
 
-  copyBtn.addEventListener('click', async () => {
-    const success = await copyText(EMAIL_ADDRESS);
-    const dict = TRANSLATIONS[activeLang];
+      if (!success) {
+        showToast(dict['contact.toastError']);
+        announceLive(dict['contact.toastError']);
+        return;
+      }
 
-    if (!success) {
-      showToast(dict['contact.toastError']);
-      announceLive(dict['contact.toastError']);
-      return;
-    }
+      if (copyResetTimer !== null) {
+        window.clearTimeout(copyResetTimer);
+      }
 
-    if (copyResetTimer !== null) {
-      window.clearTimeout(copyResetTimer);
-    }
+      copyBtn.classList.add('is-copied');
+      copyLabel.textContent = dict['contact.copied'];
+      showToast(dict['contact.toastCopied']);
+      announceLive(dict['contact.toastCopied']);
 
-    copyBtn.classList.add('is-copied');
-    copyLabel.textContent = dict['contact.copied'];
-    showToast(dict['contact.toastCopied']);
-    announceLive(dict['contact.toastCopied']);
+      copyResetTimer = window.setTimeout(() => {
+        copyBtn.classList.remove('is-copied');
+        copyLabel.textContent = TRANSLATIONS[activeLang]['contact.copyEmail'];
+        copyResetTimer = null;
+      }, COPY_FEEDBACK_MS);
+    });
+  }
 
-    copyResetTimer = window.setTimeout(() => {
-      copyBtn.classList.remove('is-copied');
-      copyLabel.textContent = TRANSLATIONS[activeLang]['contact.copyEmail'];
-      copyResetTimer = null;
-    }, COPY_FEEDBACK_MS);
-  });
+  const modalCopyBtn = document.getElementById('modal-copy-email-btn');
+  const modalCopyLabel = document.getElementById('modal-copy-email-label');
+  if (modalCopyBtn && modalCopyLabel) {
+    modalCopyBtn.addEventListener('click', async () => {
+      const success = await copyText(EMAIL_ADDRESS);
+      const dict = TRANSLATIONS[activeLang];
+
+      if (!success) {
+        announceLive(dict['contact.toastError']);
+        return;
+      }
+
+      if (modalCopyResetTimer !== null) {
+        window.clearTimeout(modalCopyResetTimer);
+      }
+
+      modalCopyBtn.classList.add('is-copied');
+      modalCopyLabel.textContent = dict['contact.copied'];
+      announceLive(dict['contact.toastCopied']);
+
+      modalCopyResetTimer = window.setTimeout(() => {
+        modalCopyBtn.classList.remove('is-copied');
+        modalCopyLabel.textContent = TRANSLATIONS[activeLang]['emailModal.copy.title'];
+        modalCopyResetTimer = null;
+      }, COPY_FEEDBACK_MS);
+    });
+  }
 }
 
 function initAvatarFallback() {
   const avatar = document.getElementById('profile-avatar');
+  const avatarTrigger = document.getElementById('avatar-trigger');
+  const modalAvatar = document.getElementById('avatar-modal-img');
   if (!(avatar instanceof HTMLImageElement)) return;
 
   const applyFallback = () => {
     if (avatar.dataset.fallbackApplied === 'true') return;
     avatar.dataset.fallbackApplied = 'true';
     avatar.src = './assets/avatar-fallback.svg';
+    if (avatarTrigger instanceof HTMLButtonElement) {
+      avatarTrigger.disabled = true;
+    }
+    if (modalAvatar instanceof HTMLImageElement) {
+      modalAvatar.src = './assets/avatar-fallback.svg';
+    }
   };
 
   avatar.addEventListener('error', applyFallback);
@@ -279,6 +391,8 @@ function init() {
   initAvatarFallback();
   initLanguageSwitcher();
   initCopyEmail();
+  wireModal('avatar-trigger', 'avatar-dialog');
+  wireModal('email-modal-trigger', 'email-dialog');
   applyLanguage(detectInitialLang(), { announce: false, persist: false });
 }
 

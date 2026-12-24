@@ -261,15 +261,40 @@ ol {
   padding: 4px 0 8px;
 }
 
+.avatar-trigger {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: zoom-in;
+  margin-bottom: 18px;
+}
+
+.avatar-trigger:disabled {
+  cursor: default;
+}
+
 .avatar-ring {
+  display: block;
   padding: 2px;
   border-radius: 50%;
   background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
   box-shadow: 0 0 36px -10px rgba(56, 189, 248, 0.45);
-  margin-bottom: 18px;
+  transition: transform 200ms var(--ease-out), box-shadow 200ms ease;
+}
+
+.avatar-trigger:not(:disabled):hover .avatar-ring,
+.avatar-trigger:not(:disabled):focus-visible .avatar-ring {
+  transform: scale(1.04);
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.24), 0 0 28px rgba(56, 189, 248, 0.28);
 }
 
 .avatar-frame {
+  display: block;
   width: 92px;
   height: 92px;
   padding: 3px;
@@ -285,6 +310,32 @@ ol {
   object-fit: cover;
   object-position: center top;
   background-color: var(--bg-surface-elevated);
+}
+
+.avatar-zoom-badge {
+  position: absolute;
+  right: 2px;
+  bottom: 2px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-accent);
+  color: var(--accent-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: scale(0.85);
+  transition: opacity 180ms ease, transform 180ms var(--ease-out);
+  pointer-events: none;
+  box-shadow: 0 4px 12px rgba(2, 6, 23, 0.6);
+}
+
+.avatar-trigger:not(:disabled):hover .avatar-zoom-badge,
+.avatar-trigger:not(:disabled):focus-visible .avatar-zoom-badge {
+  opacity: 1;
+  transform: scale(1);
 }
 
 .hero-name {
@@ -939,6 +990,248 @@ ol {
 .toast.is-visible {
   opacity: 1;
   transform: translateY(0);
+}
+
+/* Native <dialog> Modals (Avatar Lightbox & Email Client Chooser)
+   ========================================================================== */
+
+body.modal-open {
+  overflow: hidden;
+}
+
+.modal-dialog {
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-primary);
+  max-width: calc(100vw - 32px);
+  max-height: calc(100dvh - 32px);
+  overflow: visible;
+}
+
+.modal-dialog::backdrop {
+  background: rgba(6, 10, 18, 0.78);
+  backdrop-filter: blur(8px);
+}
+
+.modal-card {
+  position: relative;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-accent);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 24px 64px -12px rgba(2, 6, 23, 0.85), 0 0 0 1px rgba(56, 189, 248, 0.12);
+}
+
+.modal-card--avatar {
+  width: min(360px, calc(100vw - 32px));
+  padding: 40px 24px 26px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.modal-card--email {
+  width: min(420px, calc(100vw - 32px));
+  padding: 24px;
+}
+
+.modal-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface-elevated);
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: color 160ms ease, border-color 160ms ease, background-color 160ms ease;
+}
+
+.modal-close:hover {
+  color: var(--text-primary);
+  border-color: var(--border-accent);
+  background-color: var(--bg-surface-hover);
+}
+
+.avatar-modal-ring {
+  width: clamp(216px, 56vw, 260px);
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  padding: 3px;
+  background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+  box-shadow: 0 20px 50px -12px rgba(56, 189, 248, 0.28);
+}
+
+.avatar-modal-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 4px solid var(--bg-surface);
+  object-fit: cover;
+  object-position: center top;
+  background-color: var(--bg-surface-elevated);
+}
+
+.avatar-modal-name {
+  margin-top: 18px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+}
+
+.avatar-modal-meta {
+  margin-top: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.78125rem;
+  color: var(--text-muted);
+}
+
+.email-modal-header {
+  padding-right: 44px;
+  margin-bottom: 18px;
+}
+
+.email-modal-subtitle {
+  margin-top: 6px;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.email-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.email-option {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 11px 14px;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-surface-elevated);
+  border: 1px solid var(--border-subtle);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 180ms ease, border-color 180ms ease, transform 180ms var(--ease-out);
+}
+
+.email-option:hover {
+  background-color: var(--bg-surface-hover);
+  border-color: var(--border-accent);
+  transform: translateY(-1px);
+}
+
+.email-option:hover .arrow-icon {
+  transform: translate(2px, -2px);
+  color: var(--accent-primary);
+}
+
+.email-option-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  background-color: var(--accent-soft-bg);
+  color: var(--accent-primary);
+  flex-shrink: 0;
+}
+
+.email-option-copy {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+
+.email-option-title {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.3;
+}
+
+.email-option-hint {
+  font-size: 0.78125rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+  line-height: 1.35;
+}
+
+.email-option-hint--mono {
+  font-family: var(--font-mono);
+}
+
+.email-option-arrow {
+  color: var(--text-muted);
+}
+
+.email-option--copy .icon-check {
+  display: none;
+}
+
+.email-option--copy.is-copied {
+  background-color: var(--status-emerald-bg);
+  border-color: var(--status-emerald-border);
+}
+
+.email-option--copy.is-copied .email-option-icon {
+  background-color: rgba(52, 211, 153, 0.16);
+  color: var(--status-emerald-text);
+}
+
+.email-option--copy.is-copied .email-option-title {
+  color: var(--status-emerald-text);
+}
+
+.email-option--copy.is-copied .icon-copy {
+  display: none;
+}
+
+.email-option--copy.is-copied .icon-check {
+  display: block;
+}
+
+@keyframes modalPop {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes modalFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .modal-dialog[open] .modal-card {
+    animation: modalPop 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .modal-dialog[open]::backdrop {
+    animation: modalFade 160ms ease-out;
+  }
 }
 
 /* Animations (Progressive Enhancement Only)
